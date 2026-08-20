@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>IMF Goa Admin Dashboard</title>
+
+    <link rel="stylesheet" href="css/admin.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+
+        <img src="images/logo.jpeg" class="logo" alt="IMF Goa Logo">
+
+        <h2>IMF GOA</h2>
+
+        <p>Admin Panel</p>
+
+        <button id="logoutBtn">Logout</button>
+
+    </aside>
+   <main class="content">
+
+   <div class="top-bar">
+
+  <div class="header">
+
+    <div class="header-left">
+
+        <h1>👋 Welcome Admin</h1>
+
+        <p id="todayDate"></p>
+
+    </div>
+
+    <div class="header-right">
+
+        <button id="refreshBtn">🔄 Refresh</button>
+
+        <button id="exportBtn">📥 Export CSV</button>
+
+    </div>
+
+</div>
+</div>
+
+    <div class="cards">
+
+        <div class="card">
+
+    <h3>📋 Total Applications</h3>
+
+    <span id="totalApplications">0</span>
+
+</div>
+
+       
+
+        <div class="card">
+           <h3>🆕 New Applications</h3>
+            <span id="newApplications">0</span>
+        </div>
+        <div class="card">
+
+    <h3>📞 Contacted</h3>
+
+    <span id="contactedApplications">0</span>
+
+</div>
+
+<div class="card">
+
+    <h3>🎓 Admitted</h3>
+
+    <span id="admittedApplications">0</span>
+
+</div>
+
+<div class="card">
+
+    <h3>❌ Rejected</h3>
+
+    <span id="rejectedApplications">0</span>
+
+</div>
+
+    </div>
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by Application ID, Name or Mobile">
+
+    </div>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Application ID</th>
+
+                    <th>Name</th>
+
+                    <th>Mobile</th>
+
+                    <th>Course</th>
+
+                    <th>Status</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+           <tbody id="admissionTable">
+
+<tr id="loadingRow">
+    <td colspan="6">
+
+        <div class="skeleton-table">
+
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line"></div>
+
+        </div>
+
+    </td>
+</tr>
+
+</tbody>
+
+        </table>
+
+    </div>
+    <!-- ==========================
+     ANALYTICS
+========================== -->
+
+<div class="analytics">
+
+    <div class="chart-card">
+
+        <h2>📊 Admissions by Status</h2>
+
+        <canvas id="statusChart"></canvas>
+
+    </div>
+
+    <div class="chart-card">
+
+        <h2>🥧 Course Distribution</h2>
+
+        <canvas id="courseChart"></canvas>
+
+    </div>
+
+</div>
+
+</main>
+
+</div>
+<!-- ===========================
+     VIEW APPLICANT POPUP
+=========================== -->
+
+<div id="viewPopup" class="popup">
+
+    <div class="popup-content">
+
+        <span id="closePopup" class="close">&times;</span>
+
+        <h2>Applicant Details</h2>
+
+        <div id="popupBody"></div>
+
+    </div>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="js/admin.js"></script>
+<div id="toast" class="toast">
+    <span id="toastIcon">✅</span>
+    <span id="toastMessage">Success</span>
+</div>
+
+
+</body>
+
+</html>
